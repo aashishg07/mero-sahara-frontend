@@ -1,6 +1,9 @@
 /** Thin fetch client for the Mero Sahara API (see backend docs/FRONTEND_INTEGRATION.md). */
 
-const BASE = '/api/v1'
+// Same origin by default (Oracle: dashboard and API on one domain; dev: Vite proxy).
+// When the dashboard is hosted elsewhere (e.g. Cloudflare), set VITE_API_BASE at
+// build time to the backend origin, e.g. https://merosahara.duckdns.org
+const BASE = `${(import.meta.env.VITE_API_BASE ?? '').replace(/\/+$/, '')}/api/v1`
 const ACCESS = 'ms_admin_access'
 const REFRESH = 'ms_admin_refresh'
 

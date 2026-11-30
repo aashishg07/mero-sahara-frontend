@@ -19,6 +19,14 @@ pnpm dev            # http://localhost:5173
 The dev server proxies `/api` to `http://localhost:8000`, so no CORS setup is needed.
 Point it elsewhere with `API_TARGET=http://host:8000 pnpm dev`.
 
+## Hosting on Cloudflare (Workers / Pages)
+
+Build command `pnpm build`, output `dist`. Because the API is then on another
+origin, set a **build variable** `VITE_API_BASE` to the backend's address, e.g.
+`https://merosahara.duckdns.org`, and add the dashboard's address to the
+backend's `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` (`.env` on the server),
+e.g. `https://mero-sahara-frontend.ashish-gautam-naxa.workers.dev`.
+
 ## Staff login
 
 Dashboard users are `admin`-type accounts with roles. Create the first one in the backend:
