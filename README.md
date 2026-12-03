@@ -22,8 +22,10 @@ Point it elsewhere with `API_TARGET=http://host:8000 pnpm dev`.
 ## Hosting on Cloudflare (Workers / Pages)
 
 Build command `pnpm build`, output `dist`. Because the API is then on another
-origin, set a **build variable** `VITE_API_BASE` to the backend's address, e.g.
-`https://merosahara.duckdns.org`, and add the dashboard's address to the
+origin, the build needs `VITE_API_BASE`, the backend's address. It is set in
+`.env.production` (currently the temporary Render backend; change it to
+`https://merosahara.duckdns.org` when moving to Oracle). A Cloudflare build
+variable of the same name overrides the file. Also add the dashboard's address to the
 backend's `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` (`.env` on the server),
 e.g. `https://mero-sahara-frontend.ashish-gautam-naxa.workers.dev`.
 
